@@ -34,11 +34,11 @@ def get_limit_up_stocks():
         return pd.DataFrame()
 
 def calculate_indicator(stock_code):
-    """计算筛选指标"""
     try:
         # 获取今日数据
         formatted_date = date.today().strftime("%Y%m%d")
 
+        print(f"today date: {formatted_date}")
         today_data = ak.stock_zh_a_daily(symbol=stock_code, start_date=formatted_date, end_date=formatted_date)
         print(f"today data: {today_data}")
         if today_data.empty:
